@@ -17,7 +17,7 @@ Download:
 Upload them to the Data folder that you created earlier. 
 Now go to a development node.  
 ```
-interact --mem=48G -t 2:00:00 
+interactive_job --mem=48G -t 2:00:00 
 cd /mnt/scratch/USER/309_S9 # Replace USER with your MSU NetID 
 ```
 This may take a few minutes for the session to start. 
