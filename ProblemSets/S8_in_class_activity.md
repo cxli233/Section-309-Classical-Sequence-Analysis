@@ -6,25 +6,23 @@ Daikon is in the same family as the model plant Arabidopsis, which shares the gl
 In addition, a major driver in aliphatic glucosinolate variation in Arabidopsis is the MAM1 gene.
 You would like to perform a BLAST to identify MAM1 homologs in the daikon genome. 
 
-1. Head to the [Arabidopsis database](https://www.arabidopsis.org/).
-Search "MAM1" or "AT5G23010". Copy the protein sequence and create a fasta file called "AtMAM1.fasta".
-Download the protein annotation of the Arabidopsis genome from [this page](https://www.arabidopsis.org/download/list?dir=Proteins%2FTAIR12_protein_lists).
-The file name should be "TAIR12_pep.fasta". 
+1. In the 309 course data folder, find AtMAM1.fa and TAIR12_pep.fasta. 
+AtMAM1.fa is the protein sequence of Arabidopsis MAM1.   
+TAIR12_pep.fasta is all the protein coding genes in the Arabidopsis genome. 
 How many protein coding genes are annotated in the Arabidopsis genome? 
 
 2. The daikon genome was published [here](https://academic.oup.com/dnaresearch/article/27/2/dsaa010/5840486). 
-Copy "Rs_1.0.peptide.fa" from the 309 course Data folder to your Data folder and enter your Data folder. 
 This is a fasta file containing all annotated proteins, provided by the authors of the paper mentioned above. 
 How many protein coding genes are annotated in the daikon genome? 
 
 3. Head to [OnDemand.hpcc.msu.edu](https://ondemand.hpcc.msu.edu/pun/sys/dashboard) and log in.
 Using the `Files` tab, navigate to your scratch space. Create a new folder called "309_S8" and enter it. 
-Upload AtMAM1.fasta, TAIR12_pep.fasta, and Rs_1.0.peptide.fa to the folder you just created. 
+Upload AtMAM1.fa, TAIR12_pep.fasta, and Rs_1.0.peptide.fa to the folder you just created. 
 
 4. Click on "Development Nodes" and select one of them (doesn't matter which one). 
 Start an interactive session with 48G RAM for 2 hrs, like this: 
 ```
-interact --mem=48G -t 2:00:00
+interactive_job --mem=48G -t 2:00:00
 ```
 The session should start in a couple minutes. 
 
@@ -51,10 +49,7 @@ makeblastdb -in TAIR12_pep.fasta -dbtype prot  -parse_seqids # Arabidopsis
 
 7. Run BLASTP using AtMAM1 as a query against annotated radish proteins.  
 ```
-blastp -query AtMAM1.fa \
--db Rs_1.0.peptide.fa \
--outfmt 6 \
--out AtMAM1_vs_Radish.txt
+blastp -query AtMAM1.fa -db Rs_1.0.peptide.fa -outfmt 6 -out AtMAM1_vs_Radish.txt
 ```
 The BLASTP results are in "AtMAM1_vs_Radish.txt". 
 How many hits did BLASTP return? 
